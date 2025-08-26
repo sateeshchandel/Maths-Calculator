@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Calculator - Created by Mr. Sateesh Chandel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 10px;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 650px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 22px;
+    }
+    .input-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .input-section input {
+      flex: 1 1 45%;
+      min-width: 120px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .results p {
+      background: #f9f9f9;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 15px;
+      color: #444;
+      font-weight: bold;
+    }
+    footer a {
+      margin: 0 10px;
+      color: #e1306c;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .highlight {
+      color: #ff4500;
+      font-size: 17px;
+      animation: blink 1.5s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Math Calculator<br><small>Created by Mr. Sateesh Chandel</small></h1>
+    <div class="input-section">
+      <input type="number" id="num1" placeholder="Enter first number" onkeydown="focusNext(event, 'num2')" oninput="calculate()">
+      <input type="number" id="num2" placeholder="Enter second number" oninput="calculate()">
+    </div>
+    <div class="results" id="results">
+      <p>➕ Sum: <span id="sum"></span></p>
+      <p>➖ Difference: <span id="diff"></span></p>
+      <p>✖️ Product: <span id="prod"></span></p>
+      <p>➗ Division: <span id="div"></span></p>
+      <p>% Percentage: <span id="percent"></span></p>
+      <p>𐌗 Power (A^B): <span id="power"></span></p>
+      <p>√ Square Roots: <span id="roots"></span></p>
+      <p>⚖️ Ratio (A:B): <span id="ratio"></span></p>
+      <p>📐 LCM: <span id="lcm"></span></p>
+      <p>🧩 HCF: <span id="hcf"></span></p>
+      <p>Fraction (Sum): <span id="frac"></span></p>
+      <p>Mixed Fraction (Sum): <span id="mixfrac"></span></p>
+    </div>
+    <footer>
+      <p class="highlight">🚀 Don’t miss out! Click below & connect with me 🔥</p>
+      <a href="https://www.instagram.com/sateesh_chandel_?igsh=MXUxNml1Z2V2Mm9vbg==" target="_blank">Instagram</a> | 
+      <a href="https://www.snapchat.com/add/sateesh_0001x?share_id=HJD5je25nZ4&locale=en-MM" target="_blank">Snapchat</a>
+    </footer>
+  </div>
+  <script>
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
+    function lcm(a, b) {
+      return (a * b) / gcd(a, b);
+    }
+    function toFraction(num) {
+      if (Number.isInteger(num)) return num;
+      let denominator = 1000;
+      let numerator = Math.round(num * denominator);
+      let common = gcd(numerator, denominator);
+      numerator /= common;
+      denominator /= common;
+      return numerator + "/" + denominator;
+    }
+    function toMixedFraction(num) {
+      if (Number.isInteger(num)) return num;
+      let whole = Math.floor(num);
+      let fraction = num - whole;
+      let fracStr = toFraction(fraction);
+      return whole + " " + fracStr;
+    }
+    function calculate() {
+      const a = parseFloat(document.getElementById('num1').value);
+      const b = parseFloat(document.getElementById('num2').value);
+
+      if (isNaN(a) || isNaN(b)) {
+        document.querySelectorAll('.results span').forEach(span => span.textContent = "");
+        return;
+      }
+
+      document.getElementById('sum').textContent = a + b;
+      document.getElementById('diff').textContent = a - b;
+      document.getElementById('prod').textContent = a * b;
+      document.getElementById('div').textContent = (b !== 0) ? (a / b) : "∞";
+      document.getElementById('percent').textContent = (b !== 0) ? ((a / b) * 100).toFixed(2) + "%" : "∞";
+      document.getElementById('power').textContent = Math.pow(a, b);
+      document.getElementById('roots').textContent = `√A = ${Math.sqrt(a).toFixed(3)}, √B = ${Math.sqrt(b).toFixed(3)}`;
+      document.getElementById('ratio').textContent = `${a}:${b}`;
+      document.getElementById('lcm').textContent = lcm(a, b);
+      document.getElementById('hcf').textContent = gcd(a, b);
+      document.getElementById('frac').textContent = toFraction(a + b);
+      document.getElementById('mixfrac').textContent = toMixedFraction(a + b);
+    }
+
+    function focusNext(event, nextId) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById(nextId).focus();
+      }
+    }
+  </script>
+</body>
+</html>
